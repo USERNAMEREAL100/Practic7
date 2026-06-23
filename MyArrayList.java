@@ -12,7 +12,6 @@ public class MyArrayList {
         tail = head;
     }
 
-    // ================= ADD END =================
     public void add(int value) {
         if (tail.isFull()) {
             ArrayNode node = new ArrayNode(blockCapacity);
@@ -25,7 +24,6 @@ public class MyArrayList {
         size++;
     }
 
-    // ================= GET =================
     public int get(int index) {
         check(index);
 
@@ -42,12 +40,10 @@ public class MyArrayList {
         throw new IndexOutOfBoundsException();
     }
 
-    // ================= ADD FIRST =================
     public void addFirst(int value) {
         add(0, value);
     }
 
-    // ================= ADD INDEX (FIXED VERSION) =================
     public void add(int index, int value) {
         if (index < 0 || index > size) throw new IndexOutOfBoundsException();
 
@@ -62,7 +58,6 @@ public class MyArrayList {
 
             if (index <= cur.count) {
 
-                // если есть место — просто вставляем
                 if (!cur.isFull()) {
                     shiftRight(cur, index);
                     cur.data[index] = value;
@@ -71,10 +66,8 @@ public class MyArrayList {
                     return;
                 }
 
-                // если нет места — делим блок
                 split(cur);
 
-                // после split повторяем вставку
                 add(index, value);
                 return;
             }
@@ -84,7 +77,6 @@ public class MyArrayList {
         }
     }
 
-    // ================= REMOVE (IMPROVED) =================
     public void remove(int index) {
         check(index);
 
@@ -110,7 +102,6 @@ public class MyArrayList {
         }
     }
 
-    // ================= HELPERS =================
 
     private void shiftRight(ArrayNode node, int index) {
         for (int i = node.count; i > index; i--) {
@@ -158,7 +149,6 @@ public class MyArrayList {
         if (node == head) head = node.next;
     }
 
-    // ================= META =================
     public int size() {
         return size;
     }
